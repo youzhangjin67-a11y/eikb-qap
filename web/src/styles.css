@@ -1,0 +1,287 @@
+:root {
+  color: #172026;
+  background: #f5f7fa;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.login-view {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(360px, 1fr);
+  min-height: 100vh;
+}
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px;
+  background: #ffffff;
+  border-right: 1px solid #e4e7ed;
+}
+
+.login-panel h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.login-panel p {
+  margin: 0 0 32px;
+  color: #667085;
+  line-height: 1.7;
+}
+
+.login-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px;
+  background:
+    linear-gradient(135deg, rgba(22, 119, 255, 0.10), rgba(45, 212, 191, 0.10)),
+    #eef5f4;
+}
+
+.system-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 16px;
+  max-width: 720px;
+}
+
+.map-node {
+  min-height: 120px;
+  padding: 20px;
+  border: 1px solid #d6dde5;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.map-node strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.map-node span {
+  color: #667085;
+  line-height: 1.6;
+}
+
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand strong {
+  font-size: 18px;
+}
+
+.brand span {
+  color: #667085;
+  font-size: 12px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 320px minmax(520px, 1fr) 360px;
+  gap: 16px;
+  padding: 16px;
+}
+
+.panel {
+  min-height: calc(100vh - 96px);
+  background: #ffffff;
+  border: 1px solid #e4e7ed;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.panel-header h2,
+.panel-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.panel-body {
+  padding: 16px;
+}
+
+.kb-item {
+  padding: 12px;
+  border: 1px solid #e4e7ed;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.kb-item + .kb-item {
+  margin-top: 10px;
+}
+
+.kb-item.active {
+  border-color: #1677ff;
+  background: #f0f7ff;
+}
+
+.kb-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.kb-desc {
+  margin-top: 6px;
+  min-height: 20px;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.messages {
+  height: calc(100vh - 278px);
+  min-height: 340px;
+  overflow-y: auto;
+  padding: 16px;
+  background: #fbfcfd;
+}
+
+.message {
+  max-width: 86%;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  margin-left: auto;
+  color: #ffffff;
+  background: #1677ff;
+}
+
+.message.assistant {
+  margin-right: auto;
+  color: #172026;
+  background: #ffffff;
+  border: 1px solid #e4e7ed;
+}
+
+.chat-input {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid #eef0f3;
+}
+
+.upload-zone {
+  margin-bottom: 14px;
+}
+
+.doc-table {
+  margin-bottom: 18px;
+}
+
+.citation {
+  padding: 12px;
+  border: 1px solid #e4e7ed;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.citation + .citation {
+  margin-top: 10px;
+}
+
+.citation-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #667085;
+}
+
+.citation-content {
+  max-height: 110px;
+  overflow: hidden;
+  color: #344054;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.chart {
+  height: 180px;
+}
+
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: 280px minmax(420px, 1fr);
+  }
+
+  .side-detail {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .login-view,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .panel,
+  .messages {
+    min-height: auto;
+  }
+}

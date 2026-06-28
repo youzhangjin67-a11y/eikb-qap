@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: eikb-postgres
+    environment:
+      POSTGRES_DB: eikb_qap
+      POSTGRES_USER: eikb
+      POSTGRES_PASSWORD: eikb123456
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  server:
+    build:
+      context: ./server
+    container_name: eikb-server
+    depends_on:
+      - postgres
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/eikb_qap
+      DB_USERNAME: eikb
+      DB_PASSWORD: eikb123456
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret-to-at-least-32-characters}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      DASHSCOPE_CHAT_MODEL: ${DASHSCOPE_CHAT_MODEL:-qwen-plus}
+      DASHSCOPE_EMBEDDING_MODEL: ${DASHSCOPE_EMBEDDING_MODEL:-text-embedding-v2}
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./web
+    container_name: eikb-web
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres-data:

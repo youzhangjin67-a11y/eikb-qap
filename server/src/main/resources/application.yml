@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: eikb-qap-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eikb_qap}
+    username: ${DB_USERNAME:eikb}
+    password: ${DB_PASSWORD:eikb123456}
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 60MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-to-at-least-32-characters}
+    ttl-minutes: ${JWT_TTL_MINUTES:1440}
+  dashscope:
+    api-key: ${DASHSCOPE_API_KEY:}
+    chat-model: ${DASHSCOPE_CHAT_MODEL:qwen-plus}
+    embedding-model: ${DASHSCOPE_EMBEDDING_MODEL:text-embedding-v2}
+    base-url: ${DASHSCOPE_BASE_URL:https://dashscope.aliyuncs.com}
+  rag:
+    top-k: ${RAG_TOP_K:5}
+    chunk-size: ${RAG_CHUNK_SIZE:900}
+    chunk-overlap: ${RAG_CHUNK_OVERLAP:120}
